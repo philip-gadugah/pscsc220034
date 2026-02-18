@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream House</title>
+    <script src="script/aframe.min.js"></script>
+</head>
+
+<body>
+
+    <a-scene physics="gravity: -9.8" renderer="physicallyCorrectLights: false; exposure: 0.9; toneMapping: linear">
+
+        <a-assets>
+            <a-asset-item id="house-model" src="texture/newHouse.glb"></a-asset-item>
+            <img id="floortile" src="texture/download.jpg" alt="tile">
+            <img id="ground" src="texture/ground.jpg" alt="tile">
+            <a-asset-item id="pool-model" src="texture/Swimming pool.glb"></a-asset-item>
+            <a-asset-item id="plant-model" src="texture/Houseplant.glb"></a-asset-item>
+            <a-asset-item id="car1-model" src="texture/2021_lamborghini_countach_lpi_800-4.glb"></a-asset-item>
+            <a-asset-item id="fan" src="texture/ceiling_fan_free.glb"></a-asset-item>
+
+
+        </a-assets>
+
+        <a-sky color="#87CEEB" scale="10 10 10"></a-sky>
+
+        <a-entity light="type: ambient; intensity: 1"></a-entity>
+        <a-entity light="type: directional; intensity: 0.8" position="5 8 5" target="#house-model"
+            castShadow="true"></a-entity>
+
+
+        <a-plane id="ground" src="#ground" rotation="-90 0 0" width="1000" height="1000" repeat="100 100" static-body
+            scale="10 10 10">
+        </a-plane>
+
+        <a-entity id="fan" gltf-model="#fan-model" position="-111.700 -6.108 345.965" scale="0.3 0.3 0.3"
+            rotation="0.429 1.137 0.435" static-body="shape: mesh">
+        </a-entity>
+
+        <a-entity id="pool" gltf-model="#pool-model" position="114.595 -23.075 233.616" scale="5 5 5"
+            static-body="shape: mesh">
+
+            <a-plane position="0 0.1 0" rotation="-90 0 0" width="10" height="10"
+                material="color: #00AFFF; transparent: true; opacity: 0.5; roughness: 0.1; metalness: 0.5"
+                animation="property: scale; from: 1 1 1; to: 1.05 1.05 1; dir: alternate; dur: 2000; loop: true; easing: easeInOutSine"
+                animation__opacity="property: material.opacity; from: 0.4; to: 0.6; dir: alternate; dur: 1500; loop: true; easing: easeInOutSine">
+            </a-plane>
+        </a-entity>
+
+        <a-entity id="car1" gltf-model="#car1-model" position="4.414 22.304 189.582" rotation="-1.030 1.795 -1.557"
+            scale="12 12 12" force-solid static-body shadow="cast: true; receive: true">
+        </a-entity>
+
+        <a-entity id="plant" gltf-model="#plant-model" position="-12.595 0.187 95.484" scale="0.200 0.200 0.200"
+            force-solid>
+        </a-entity>
+
+        <a-entity id="player" position="-91.823 42.521 534.499" scale="1.00 1.00 1.00"
+            wasd-controls="acceleration: 500; maxVelocity: 50; fly: true" kinematic-body>
+            <a-camera look-controls="pointerLockEnabled: false" camera="near: 0.5">
+            </a-camera>
+        </a-entity>
+
+        <a-entity id="vila" gltf-model="#house-model" position="-111.700 -6.108 345.965" scale="0.3 0.3 0.3"
+            rotation="0.429 1.137 0.435" static-body="shape: mesh">
+        </a-entity>
+
+    </a-scene>
+
+</body>
+
+</html>
